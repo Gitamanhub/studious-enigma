@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Performance Masters Career Institute - Admission Form 2025</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+
+    <!-- Logo -->
+    <div class="logo">
+      <img src="logo.jpg" alt="Institute Logo" width="80">
+      <h1>Performance Masters Career Institute</h1>
+      <p class="tagline">Admission Form 2025</p>
+    </div>
+
+    <!-- Admission Form -->
+    <form id="admissionForm" action="/submit" method="POST" enctype="multipart/form-data">
+
+      <h2>Personal Information</h2>
+      <label>Full Name:</label>
+      <input type="text" name="name" required>
+
+      <label>Father's Name:</label>
+      <input type="text" name="fatherName" required>
+
+      <label>Mother's Name:</label>
+      <input type="text" name="motherName" required>
+
+      <label>Email:</label>
+      <input type="email" name="email" required>
+
+      <label>Phone:</label>
+      <input type="tel" name="phone" required>
+
+      <label>Date of Birth:</label>
+      <input type="date" name="dob" required>
+
+      <label>Gender:</label>
+      <select name="gender" required>
+        <option value="">-- Select --</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+      </select>
+
+      <label>Address:</label>
+      <textarea name="address" rows="3" required></textarea>
+
+      <h2>Academic Information</h2>
+      <label>Matric Certificate:</label>
+      <input type="file" name="matric" required>
+
+      <label>Matric Marksheet:</label>
+      <input type="file" name="matricMarks" required>
+
+      <label>Intermediate Certificate:</label>
+      <input type="file" name="inter" required>
+
+      <label>Intermediate Marksheet:</label>
+      <input type="file" name="interMarks" required>
+
+      <label>CNIC / B-Form:</label>
+      <input type="file" name="cnic" required>
+
+      <label>Recent Photo:</label>
+      <input type="file" name="photo" accept="image/*" required>
+
+      <label>Other Documents (if any):</label>
+      <input type="file" name="otherDocs" multiple>
+
+      <h2>Course Details</h2>
+      <label>Select Nursing / Medical Course:</label>
+      <select name="medicalCourse" required>
+        <option value="">-- Select Medical Course --</option>
+        <option>Nursing Diploma</option>
+        <option>Midwifery</option>
+        <option>Community Health Worker</option>
+        <option>Pharmacy Assistant</option>
+      </select>
+
+      <label>Select Language / Abroad Course:</label>
+      <select name="languageCourse" required>
+        <option value="">-- Select Language Course --</option>
+        <option>IELTS Preparation</option>
+        <option>Spoken English</option>
+        <option>German Language (A1–B2)</option>
+        <option>French Language (A1–B2)</option>
+        <option>Arabic Language Course</option>
+        <option>Study Abroad Foundation Program</option>
+      </select>
+
+      <button type="submit">Submit Application</button>
+    </form>
+
+    <!-- Success Message -->
+    <div id="successMessage">✅ Form submitted successfully!</div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>📧 Email: <a href="mailto:info@pmcius.com">info@pmcius.com</a></p>
+      <p>📞 Phone: +92 321 2006947</p>
+      <p>🏢 Address: 5th Floor, State Life Building No. 03, Dr. Ziauddin Ahmed Road, Karachi, Pakistan</p>
+    </footer>
+  </div>
+
+  <script>
+    const form = document.getElementById("admissionForm");
+    const successMessage = document.getElementById("successMessage");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const formData = new FormData(form);
+
+      fetch("/submit", {
+        method: "POST",
+        body: formData
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          form.reset();
+          successMessage.style.display = "block";
+        } else {
+          alert("❌ " + data.message);
+        }
+      })
+      .catch(() => alert("Server error!"));
+    });
+  </script>
+</body>
+</html>
